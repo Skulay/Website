@@ -126,8 +126,8 @@ JOIN #42paris
 minishell# echo "Hello $USER" '$HOME is not expanded here'
 Hello alehamad $HOME is not expanded here
 minishell# export GREETING="hi there"
-minishell# echo $GREETING | tr a-z A-Z > out.txt
-minishell# cat < out.txt
+minishell# echo $GREETING | tr a-z A-Z &gt; out.txt
+minishell# cat &lt; out.txt
 HI THERE
 minishell# unknown_cmd
 minishell: unknown_cmd: command not found
