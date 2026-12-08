@@ -56,24 +56,36 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Live site matches the repository
-        run: |
-          set -e
-          SITE=https://alexandre-hamad.fr
-          for f in index.html en/index.html cv.html en/cv.html a-propos.html en/about.html \
-                   404.html assets/css/style.css assets/docs/cv.pdf assets/docs/cv-en.pdf; do
-            curl -fsS "$SITE/$f?v=$GITHUB_SHA" -o live.tmp
-            cmp -s live.tmp "$f" && echo "ok        $f" || { echo "DIFFERENT $f"; exit 1; }
-          done
+        run: sh .github/scripts/verify.sh "$GITHUB_SHA"
 
-      - name: Error pages and protected files
-        run: |
-          SITE=https://alexandre-hamad.fr
-          expect() {
-            got=$(curl -s -o /dev/null -w '%{http_code}' "$SITE$1")
-            if [ "$got" = "$2" ]; then echo "ok   $1 -> $got"; else echo "FAIL $1 -> $got (attendu $2)"; exit 1; fi
-          }
-          expect /                             200
-          expect /en/                          200
-          expect /page-qui-nexiste-pas         404
-          expect /.ftp-deploy-sync-state.json  404
-          expect /.github/workflows/deploy.yml 404
+  rollback:
+    needs: [deploy, verify]
+    if: failure() && needs.deploy.result != 'skipped' && github.event.before != '0000000000000000000000000000000000000000'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.before }}
+          path: old
+
+      - name: Redeploy previous version
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./old/
+          server-dir: ./www/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/node_modules/**
+            .htmlvalidate.json
+            lychee.toml
+            README.md
+
+      - name: Verify previous version is live
+        working-directory: old
+        run: sh ../.github/scripts/verify.sh "rollback-${{ github.event.before }}"
