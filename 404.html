@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>404 | Alexandre Hamad</title>
+  <meta name="robots" content="noindex">
+
+  <link rel="icon" href="/assets/icons/favicon.png" type="image/png" sizes="192x192">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=B612:ital,wght@0,400;0,700;1,400&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <!-- chemins absolus : cette page peut s'afficher à n'importe quelle adresse du site -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=20261208j">
+</head>
+<body>
+
+  <main class="notfound">
+    <h1>404</h1>
+    <p class="tagline" id="msg">Cette page n'existe pas.</p>
+    <div class="buttons">
+      <a class="btn btn-main" id="back" href="/">Retour à l'accueil</a>
+    </div>
+  </main>
+
+  <script>
+    // version anglaise pour /en/... ou un navigateur non francophone
+    if (location.pathname.indexOf('/en') === 0 ||
+        (navigator.language || 'fr').toLowerCase().indexOf('fr') !== 0) {
+      document.documentElement.lang = 'en';
+      document.getElementById('msg').textContent = 'This page does not exist.';
+      var back = document.getElementById('back');
+      back.href = '/en/';
+      back.textContent = 'Back to home';
+    }
+  </script>
+
+</body>
+</html>

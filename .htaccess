@@ -1,0 +1,22 @@
+# Page affichée quand une adresse n'existe pas
+ErrorDocument 404 /404.html
+
+# Une seule adresse pour le site : https://alexandre-hamad.fr
+# (redirige http:// et www. vers cette adresse, en permanent pour Google)
+RewriteEngine On
+
+RewriteCond %{SERVER_PORT} 80 [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://alexandre-hamad.fr/$1 [R=301,L]
+
+# Fichier de suivi du déploiement GitHub Actions (liste des fichiers envoyés) :
+# il doit rester sur le serveur, mais personne ne doit pouvoir le lire -> page 404
+RedirectMatch 404 ^/\.ftp-deploy-sync-state\.json$
+
+# Anciennes adresses des fichiers (avant le rangement dans assets/)
+# pour ne pas casser les liens déjà partagés ou connus de Google
+RedirectMatch 301 ^/style\.css$ https://alexandre-hamad.fr/assets/css/style.css
+RedirectMatch 301 ^/photo\.jpg$ https://alexandre-hamad.fr/assets/img/photo.jpg
+RedirectMatch 301 ^/(fractol|cub3d)\.jpg$ https://alexandre-hamad.fr/assets/img/projets/$1.jpg
+RedirectMatch 301 ^/(favicon\.png|apple-touch-icon\.png)$ https://alexandre-hamad.fr/assets/icons/$1
+RedirectMatch 301 ^/cv\.pdf$ https://alexandre-hamad.fr/assets/docs/cv.pdf

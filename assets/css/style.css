@@ -1,0 +1,709 @@
+/* ---------- Couleurs et polices ---------- */
+:root {
+  --page: #0b0d12;
+  --surface: #12151c;
+  --code: #07080b;
+  --border: #232834;
+  --border-hover: #3a4152;
+  --text: #e8e8ea;
+  --muted: #9097a3;
+  --accent: #3fb950;
+  --sans: "B612", system-ui, sans-serif;
+  --mono: "B612 Mono", monospace;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+/* le navigateur met sa propre police sur <code> : on garde la nôtre */
+code {
+  font-family: var(--mono);
+}
+
+a {
+  color: var(--text);
+  text-decoration-color: var(--border-hover);
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Conteneur centré ---------- */
+.window {
+  max-width: 1840px;
+  margin: 0 auto;
+}
+
+/* Tout le contenu 20 % plus petit (sauf sur mobile, où il faut rester lisible) */
+@media (min-width: 601px) {
+  .window {
+    zoom: 0.8;
+  }
+}
+
+.screen {
+  padding: 32px 48px 48px;
+}
+
+/* ---------- Sélecteur de langue ---------- */
+.lang {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: fit-content;
+  margin: 0 0 64px auto;  /* auto à gauche : poussé à droite */
+  padding: 8px 16px;
+  background: #1c2029;
+  border: 1px solid var(--border-hover);
+  color: var(--border-hover);
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.lang a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang a[aria-current="page"] {
+  color: var(--text);
+}
+
+.lang a:hover {
+  color: var(--accent);
+}
+
+/* ---------- Titres de section ---------- */
+h2 {
+  margin: 0 0 32px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+main {
+  counter-reset: section;
+}
+
+h2::before {
+  counter-increment: section;
+  content: "[" counter(section, upper-alpha) "]  ";
+  color: var(--accent);
+  font-family: var(--mono);
+  letter-spacing: 0;
+  white-space: pre;
+}
+
+section {
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid var(--border);
+}
+
+/* sous l'en-tête : même espace visible au-dessus du trait qu'en dessous
+   (40px de padding + l'espace intérieur de la ligne du titre) */
+.hero + main > section:first-child {
+  margin-top: 46px;
+}
+
+/* page sans en-tête (a-propos.html) : pas de trait ni de marge en haut */
+.lang + main > section:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+/* ---------- En-tête ---------- */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+/* nom, sous-titre et statut : centrés entre le bord gauche et la photo */
+.hero > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* les boutons restent alignés à gauche */
+.hero .buttons {
+  align-self: flex-start;
+}
+
+.avatar {
+  width: 187px;
+  height: 187px;
+  border: 1px solid var(--border);
+  object-fit: cover;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+.accent {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.tagline {
+  margin: 16px 0 6px;
+  color: var(--muted);
+  font-size: 1.15rem;
+}
+
+.status {
+  margin: 0;
+  color: var(--accent);
+  font-size: 0.95rem;
+}
+
+/* ---------- Boutons ---------- */
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;   /* un <button> a sinon le fond gris clair du navigateur */
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+}
+
+.icon {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.btn:hover {
+  border-color: var(--border-hover);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text);
+}
+
+.btn-main {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--page);
+}
+
+.btn-main:hover {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: var(--page);
+}
+
+#about p,
+#contact p {
+  color: var(--muted);
+}
+
+#about p {
+  font-size: 1.1rem;
+}
+
+/* ---------- Page à propos ---------- */
+.profile {
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+}
+
+.profile p:first-child {
+  margin-top: 0;          /* aligne le texte sur le haut de la photo */
+}
+
+.photo {
+  width: 280px;
+  height: auto;
+  border: 1px solid var(--border);
+}
+
+.about-page main p,
+.about-page #about p {
+  font-size: 1.2rem;
+}
+
+/* ---------- Compétences ---------- */
+.stack {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 16px 24px;
+  align-items: center;
+  margin: 0;
+}
+
+.stack dt {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.stack dd {
+  margin: 0;
+}
+
+.stack .tags {
+  margin: 0;
+}
+
+/* ---------- Page 404 ---------- */
+.notfound {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 32px 16px;
+  text-align: center;
+}
+
+.notfound h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 10vw, 6rem);
+  line-height: 1.1;
+}
+
+.notfound .buttons {
+  justify-content: center;
+}
+
+
+/* ---------- Divers ---------- */
+/* un élément « hidden » reste caché, même avec la classe .btn (display: inline-flex) */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Page CV ---------- */
+.cv-summary {
+  max-width: 90ch;
+  color: var(--muted);
+}
+
+.cv-contact {
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.cv-entry {
+  margin-bottom: 28px;
+}
+
+.cv-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+}
+
+.cv-entry h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.cv-entry h3 a {
+  text-decoration: none;
+}
+
+.cv-tech {
+  margin-left: 12px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+
+.cv-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--muted);
+}
+
+.cv-list li::marker {
+  content: "– ";
+  color: var(--border-hover);
+}
+
+.cv-other {
+  color: var(--muted);
+}
+
+.cv-page .stack dd {
+  color: var(--text);
+}
+
+/* ---------- Tags ---------- */
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 16px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.78rem;
+}
+
+.tags li + li::before {
+  content: "·";
+  margin: 0 8px;
+  color: var(--border-hover);
+}
+
+/* ---------- Cartes projets ---------- */
+/* sous-titre de domaine (Système & réseau, Infrastructure…) */
+.domain {
+  margin: 48px 0 16px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+h2 + .domain {
+  margin-top: 0;
+}
+
+/* 3 cartes de même largeur par domaine ; 2 ou 1 selon le nombre de projets */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.cards-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* deux grilles sous le même domaine */
+.cards + .cards {
+  margin-top: 20px;
+}
+.cards-1 { grid-template-columns: 1fr; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
+}
+
+/* carte seule sur toute la largeur : texte à gauche, visuel à droite */
+.card-big {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* ---------- Schéma ASCII (Inception) ---------- */
+/* le dessin garde ses alignements : pas de retour à la ligne, défilement si l'écran est trop étroit */
+/* B612 Mono n'a pas les caractères de dessin (┌ ─ │) : police système qui les a, sinon le dessin se décale */
+.schema-ascii {
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.schema-ascii code {
+  display: inline-block;
+  text-align: left;
+  font-family: "Cascadia Mono", Consolas, Menlo, "DejaVu Sans Mono", "Liberation Mono", monospace;
+  font-size: 0.95rem;
+}
+
+/* ---------- Fiche technique (Born2beroot, NetPractice) ---------- */
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-content: start;
+  gap: 8px 20px;
+  flex: 1;
+  margin: 0;
+  padding: 16px;
+  background: var(--code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.facts dt {
+  color: var(--accent);
+}
+
+.facts dd {
+  margin: 0;
+  color: #c9cdd4;
+}
+
+/* captures des cartes à 2 colonnes : hauteur fixe pour garder des cartes compactes */
+.cards-2 .terminal img {
+  height: 320px;
+  object-fit: cover;
+}
+
+.card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-info p + p {
+  margin-top: 8px;
+}
+
+.card-big .terminal {
+  margin: 0;
+}
+
+.card:hover {
+  border-color: var(--border-hover);
+}
+
+.card h4 {
+  margin: 0 0 8px;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.card h4 a {
+  text-decoration: none;
+}
+
+.card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* mots clés techniques : un ton plus clair que le texte
+   (descriptions, tags des cartes et des compétences, technos à côté des titres du CV) */
+.kw,
+.card .tags li,
+.stack .tags li,
+.cv-tech {
+  color: #c9d1d9;
+}
+
+.terminal {
+  flex: 1;                /* aligne le bas des cartes entre elles */
+  margin: 0 0 16px;
+  padding: 16px;
+  background: var(--code);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #c9cdd4;
+  font-family: var(--mono);
+  font-size: 0.75rem;     /* 12px : la plus longue ligne (ft_irc) tient sans retour */
+  line-height: 1.7;
+  white-space: pre-wrap;  /* si l'écran est trop petit, la ligne passe à la ligne au lieu de défiler */
+}
+
+div.terminal {
+  white-space: normal;    /* pas de pre-wrap : on ignore l'indentation du HTML */
+}
+
+.terminal img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: 12px;
+  border-radius: 4px;
+}
+
+/* image seule dans la sortie : pas de marge au-dessus */
+.terminal img:first-child {
+  margin-top: 0;
+}
+
+.link {
+  margin-top: auto;
+  color: var(--muted);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  color: var(--accent);
+}
+
+/* ---------- Parcours ---------- */
+.timeline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 32px 28px;
+  border-left: 1px solid var(--border);
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -4px;
+  top: 8px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.date {
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+}
+
+.timeline h3 {
+  margin: 4px 0;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+.timeline p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+/* ---------- Pied de page ---------- */
+footer {
+  margin-top: 80px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border);
+}
+
+.copyright {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.footer-icon {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+/* ---------- Tablette ---------- */
+@media (max-width: 1500px) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cards-1 { grid-template-columns: 1fr; }
+  /* 3 cartes sur 2 colonnes : la dernière prend toute la largeur */
+  .cards > .card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .hero {
+    flex-direction: column-reverse;   /* photo au-dessus du nom */
+    align-items: flex-start;
+    gap: 24px;
+  }
+  .hero > div {
+    align-items: flex-start;
+    text-align: left;
+  }
+  .avatar {
+    width: 120px;
+    height: 120px;
+  }
+  .stack {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .stack dd {
+    margin-bottom: 12px;
+  }
+  .profile {
+    flex-direction: column;
+    gap: 24px;
+  }
+  .screen {
+    padding: 24px 16px 32px;
+  }
+  .lang {
+    margin-bottom: 32px;
+  }
+  section {
+    margin-top: 56px;
+    padding-top: 32px;
+  }
+  .hero + main > section:first-child {
+    margin-top: 38px;
+  }
+  .cards {
+    grid-template-columns: 1fr;
+  }
+  .card-big { display: flex; }
+  .cards-2 .terminal img { height: auto; }
+  .facts { grid-template-columns: 1fr; gap: 2px; }
+  .facts dd { margin-bottom: 8px; }
+}
+
+/* Texte lu par Google et les lecteurs d'écran, mais invisible à l'écran */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
