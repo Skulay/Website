@@ -47,7 +47,7 @@ jobs:
             **/node_modules/**
             .htmlvalidate.json
             lychee.toml
-            README.md
+            **/*.md
 
   verify:
     needs: deploy
@@ -84,7 +84,7 @@ jobs:
             **/node_modules/**
             .htmlvalidate.json
             lychee.toml
-            README.md
+            **/*.md
 
       - name: Verify previous version is live
         working-directory: old
